@@ -1,0 +1,36 @@
+services:
+    mysql:
+      restart: unless-stopped
+      image: mysql:8.0
+      environment:
+        MYSQL_ROOT_PASSWORD: handsonA_root_password
+        MYSQL_DATABASE: handsonA
+        MYSQL_USER: handsonA_api_user
+        MYSQL_PASSWORD: handsonA_api_password 
+      ports:
+      - "3309:3306" 
+      volumes:
+      - mysql_data:/var/lib/mysql
+      networks:
+      - handsonA_api_network 
+
+    
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin
+        restart: unless-stopped
+        environment:
+          PMA_HOST: mysql
+          PMA_USER: handsonA_api_user 
+          PMA_PASSWORD: handsonA_api_password 
+        ports:
+        - "8080:80"
+        depends_on:
+        - mysql
+        networks:
+        - handsonA_api_network 
+
+volumes:
+  mysql_data:
+
+networks:
+  handsonA_api_network: 
